@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 text-center p-4">
+            <div class="text-success fs-1 mb-2">&#10003;</div>
+            <h2 class="fw-bold mb-3">Booking Confirmed!</h2>
+            <ul class="list-group list-group-flush text-start mb-4">
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Booking ID</span><strong>#{{ booking.id }}</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Turf</span><strong>{{ booking.turf.name }}</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Date</span><strong>{{ booking.date }}</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Time</span><strong>{{ booking.start_time|time:"H:i" }} - {{ booking.end_time|time:"H:i" }}</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    <span class="text-muted">Total Paid</span><strong class="text-success">Rs {{ booking.total_price }}</strong>
+                </li>
+            </ul>
+            <div class="d-flex justify-content-center gap-2">
+                <a href="{% url 'bookings:my_bookings' %}" class="btn btn-success">My Bookings</a>
+                <a href="{% url 'turfs:turf_list' %}" class="btn btn-outline-secondary">Browse Turfs</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

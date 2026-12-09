@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm border-0 p-4 p-md-5 mb-4">
+    <h1 class="fw-bold text-success mb-3">About TurfBook</h1>
+    <p class="lead text-secondary">
+        TurfBook connects local players with the best football, box cricket, and multi-sport turfs—with real-time slot availability and instant confirmation.
+    </p>
+    <hr class="my-4">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <h5 class="fw-bold">Real-Time Slots</h5>
+            <p class="text-muted small mb-0">See open hours instantly and book your preferred time without phone calls or double-bookings.</p>
+        </div>
+        <div class="col-md-4">
+            <h5 class="fw-bold">Verified Venues</h5>
+            <p class="text-muted small mb-0">Every turf is reviewed before going live, complete with player ratings, photos, and transparent pricing.</p>
+        </div>
+        <div class="col-md-4">
+            <h5 class="fw-bold">Built for Owners</h5>
+            <p class="text-muted small mb-0">Turf owners get a dedicated dashboard to manage pricing, track revenue, and block walk-in slots.</p>
+        </div>
+    </div>
+    <div class="mt-4">
+        <a href="{% url 'turfs:turf_list' %}" class="btn btn-success">Browse Turfs</a>
+        <a href="{% url 'turfs:contact' %}" class="btn btn-outline-secondary ms-2">Contact Us</a>
+    </div>
+</div>
+{% endblock %}

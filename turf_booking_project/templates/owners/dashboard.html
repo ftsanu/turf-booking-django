@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Owner Dashboard</h2>
+    <a href="{% url 'owners:add_turf' %}" class="btn btn-success">+ Add New Turf</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 p-3">
+            <span class="text-muted small">Total Turfs</span>
+            <span class="fs-3 fw-bold">{{ my_turfs.count }}</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 p-3">
+            <span class="text-muted small">Total Bookings</span>
+            <span class="fs-3 fw-bold">{{ incoming_bookings.count }}</span>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 p-3">
+            <span class="text-muted small">Confirmed Revenue</span>
+            <span class="fs-3 fw-bold text-success">Rs {{ total_revenue }}</span>
+        </div>
+    </div>
+</div>
+
+<h4 class="fw-bold mb-3">My Turfs</h4>
+<div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
+    {% for turf in my_turfs %}
+        <div class="col">
+            <div class="card shadow-sm border-0 p-3">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">{{ turf.name }}</h5>
+                        <p class="text-muted small mb-0">{{ turf.location }} &bull; Rs {{ turf.price_per_hour }}/hr</p>
+                    </div>
+                    {% if turf.is_approved %}
+                        <span class="badge bg-success">Live</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pending Approval</span>
+                    {% endif %}
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'owners:edit_turf' turf.slug %}" class="btn btn-outline-primary btn-sm">Edit Details</a>
+                    <a href="{% url 'owners:manage_slots' turf.slug %}" class="btn btn-outline-dark btn-sm">Manage Slots</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted">You haven't added any turfs yet.</p>
+    {% endfor %}
+</div>
+
+<h4 class="fw-bold mb-3">Incoming Bookings</h4>
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Turf</th>
+                    <th>Date & Time</th>
+                    <th>Player</th>
+                    <th>Status</th>
+                    <th class="text-end">Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in incoming_bookings %}
+                    <tr>
+                        <td class="fw-semibold">{{ booking.turf.name }}</td>
+                        <td>{{ booking.date }} ({{ booking.start_time|time:"H:i" }} - {{ booking.end_time|time:"H:i" }})</td>
+                        <td>{{ booking.user.username }} <span class="text-muted small">{{ booking.user.phone_number }}</span></td>
+                        <td><span class="badge bg-success-subtle text-success">{{ booking.get_status_display }}</span></td>
+                        <td class="text-end fw-semibold">Rs {{ booking.total_price }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5" class="text-center text-muted py-4">No bookings yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

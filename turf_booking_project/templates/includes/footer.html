@@ -1,0 +1,39 @@
+<!-- templates/includes/footer.html -->
+<footer class="bg-dark text-light pt-5 pb-3 mt-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 class="fw-bold text-success mb-3">TurfBook</h5>
+                <p class="text-secondary small">
+                    Discover and book the best football, box cricket, and multi-sport turfs near you with instant slot confirmation.
+                </p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-semibold mb-3">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="{% url 'turfs:turf_list' %}" class="text-secondary text-decoration-none">Browse Turfs</a></li>
+                    {% if user.is_authenticated %}
+                        <li class="mb-2"><a href="{% url 'bookings:my_bookings' %}" class="text-secondary text-decoration-none">My Bookings</a></li>
+                    {% else %}
+                    <li class="mb-2"><a href="{% url 'turfs:about' %}" class="text-secondary text-decoration-none">About Us</a></li>
+                    <li class="mb-2"><a href="{% url 'turfs:contact' %}" class="text-secondary text-decoration-none">Contact Us</a></li>
+                        <li class="mb-2"><a href="{% url 'accounts:login' %}" class="text-secondary text-decoration-none">Login</a></li>
+                        <li class="mb-2"><a href="{% url 'accounts:signup' %}" class="text-secondary text-decoration-none">List Your Turf</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-semibold mb-3">Contact Us</h6>
+                <ul class="list-unstyled text-secondary small">
+                    <li class="mb-2">Email: support@turfbook.com</li>
+                    <li class="mb-2">Phone: +91 98765 43210</li>
+                    <li class="mb-2">Hours: 6:00 AM – 11:00 PM Daily</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary my-4">
+        <div class="text-center text-secondary small">
+            &copy; {% now "Y" %} TurfBook. All rights reserved.
+        </div>
+    </div>
+</footer>
